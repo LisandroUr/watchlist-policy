@@ -152,19 +152,19 @@
 <body>
   <div class="container">
     <div class="badge-bar">
-      <span class="badge">🔒 Local-First Architecture</span>
-      <span class="badge">🛡️ Zero User Tracking / No Analytics</span>
-      <span class="badge">✅ Chrome Web Store Fully Compliant</span>
-      <span class="badge">📦 Manifest V3</span>
+      <span class="badge">Local-First Architecture</span>
+      <span class="badge">Zero User Tracking / No Analytics</span>
+      <span class="badge">Chrome Web Store Fully Compliant</span>
+      <span class="badge">Manifest V3</span>
     </div>
 
     <h1>Política de Privacidad / Privacy Policy — Watchlist+</h1>
 
-<p><em>Última actualización / Last updated: Noviembre 2026 (Versión 1.2.0)</em></p>
+<p><em>Última actualización / Last updated: Noviembre 2026 (Versión 1.2.2)</em></p>
 
 <hr>
 
-<h2>🇪🇸 Español (Spanish)</h2>
+<h2>Español (Spanish)</h2>
 
 <h3>Introducción y Filosofía "Privacy-First"</h3>
 **Watchlist+** es una extensión de navegador de código abierto diseñada para registrar, organizar y llevar el seguimiento del progreso de visualización de series, anime y películas en cualquier sitio web de forma local y privada.
@@ -193,8 +193,8 @@ Watchlist+ recopila y procesa únicamente la información estrictamente necesari
 
 <ol>
   <li><strong>Datos de identidad y autenticación (OAuth 2.0 — Opcional):</strong></li>
-  <li>Si el usuario decide activar voluntariamente la sincronización con Google Drive o validar su suscripción PRO, la extensión solicita acceso mediante <code>chrome.identity</code>.</li>
-  <li>Se procesa la dirección de correo electrónico asociada a la cuenta de Google del usuario para identificar la cuenta y autenticar las copias de seguridad.</li>
+  <li>Si el usuario decide activar voluntariamente la sincronización con <strong>Google Drive</strong>, <strong>Dropbox</strong> (flujo OAuth 2.0 PKCE) o validar su suscripción PRO, la extensión solicita acceso mediante <code>chrome.identity</code>.</li>
+  <li>Se procesa la dirección de correo electrónico asociada a la cuenta conectada (Google o Dropbox) para identificar la cuenta y autenticar las copias de seguridad.</li>
 </ol>
 
 <ol>
@@ -226,14 +226,15 @@ Los datos recopilados se manipulan y utilizan exclusivamente para los siguientes
 </ol>
 
 <ol>
-  <li><strong>Sincronización de respaldos en la nube (Google Drive — Opcional):</strong></li>
-  <li>Cuando el usuario inicia una copia de seguridad, la extensión empaqueta la biblioteca en formato JSON (<code>profile_${id}.json</code>) y la transfiere directamente a la carpeta privada de aplicación del usuario en Google Drive (<code>drive.appdata</code>).</li>
+  <li><strong>Sincronización de respaldos en la nube (Google Drive / Dropbox — Opcional):</strong></li>
+  <li>Cuando el usuario inicia una copia de seguridad, la extensión empaqueta la biblioteca en formato JSON (<code>profile_${id}.json</code>) y la transfiere directamente a la carpeta privada de aplicación del usuario en <strong>Google Drive</strong> (<code>drive.appdata</code>) y/o <strong>Dropbox</strong> (<code>App folder</code> exclusiva de Watchlist+), según el proveedor elegido.</li>
 </ol>
 
 <ol>
-  <li><strong>Validación de licencias PRO y notificaciones de Telegram (Opcional):</strong></li>
-  <li>Para verificar suscripciones PRO adquiridas mediante Ko-fi, se envía el correo electrónico del usuario mediante HTTPS a un endpoint de Google Apps Script gestionado por el desarrollador para contrastar la licencia.</li>
-  <li>Para las alertas móviles de Telegram (opcional), se envía un identificador pseudoanónimo de chat y la lista de títulos seguidos para programar el envío de alertas de estreno.</li>
+  <li><strong>Validación de licencias PRO, salas Co-Watching y notificaciones de Telegram (Opcional):</strong></li>
+  <li>Para verificar suscripciones PRO adquiridas mediante Ko-fi y gestionar los dispositivos vinculados, se envía el correo electrónico del usuario mediante HTTPS a la arquitectura híbrida administrada por el desarrollador (<strong>Cloudflare Workers + D1</strong> y <strong>Google Apps Script</strong>).</li>
+  <li>Para las alertas móviles de Telegram (opcional), se envía un identificador pseudoanónimo de chat y la lista de títulos en emisión seleccionados para programar el envío de alertas de estreno.</li>
+  <li>Para las salas temporales en la nube de Ver Juntos (<em>Co-Watching</em>, opcional PRO), se sincroniza el progreso de la obra compartida bajo un código de sala temporal.</li>
 </ol>
 
 <ol>
@@ -257,8 +258,8 @@ Los datos recopilados se manipulan y utilizan exclusivamente para los siguientes
 </ol>
 
 <ol>
-  <li><strong>Almacenamiento en la Nube (Google Drive):</strong></li>
-  <li>Los respaldos en la nube se almacenan exclusivamente en el espacio <code>drive.appdata</code> de la cuenta de Google del usuario. Esta área es privada y oculta: ningún tercero ni ninguna otra aplicación de Google Drive tiene acceso a dichos archivos, excepto Watchlist+.</li>
+  <li><strong>Almacenamiento en la Nube (Google Drive y Dropbox):</strong></li>
+  <li>Los respaldos en Google Drive se almacenan exclusivamente en el espacio oculto <code>drive.appdata</code> de la cuenta del usuario; los respaldos en Dropbox residen exclusivamente dentro de su carpeta aislada <code>App folder</code> (permisos mínimos <code>files.metadata.read</code>, <code>files.content.read</code>, <code>files.content.write</code>, <code>account_info.read</code>). Ninguna otra aplicación tiene acceso a los archivos creados por Watchlist+.</li>
 </ol>
 
 <ol>
@@ -269,8 +270,8 @@ Los datos recopilados se manipulan y utilizan exclusivamente para los siguientes
 
 <ol>
   <li><strong>Medidas de Seguridad:</strong></li>
-  <li>Todas las comunicaciones con servicios externos (Google Drive, Google AI Studio, Google Apps Script, AniList, TVmaze, Wikipedia) se realizan a través de canales cifrados mediante protocolo HTTPS / TLS 1.3.</li>
-  <li>No se almacenan credenciales ni contraseñas en texto plano. Los tokens OAuth se gestionan de forma segura a través del subsistema <code>chrome.identity</code>.</li>
+  <li>Todas las comunicaciones con servicios externos (Google Drive, Dropbox, Google AI Studio, Cloudflare Workers/D1, Google Apps Script, AniList, TVmaze, Wikipedia) se realizan a través de canales cifrados mediante protocolo HTTPS / TLS 1.3.</li>
+  <li>No se almacenan credenciales ni contraseñas en texto plano. Los tokens OAuth (incluyendo OAuth 2.0 PKCE de Dropbox, sin secreto de aplicación embebido) se gestionan de forma segura a través de <code>chrome.identity</code> y se almacenan localmente en <code>chrome.storage.local</code>.</li>
 </ol>
 
 <hr>
@@ -289,7 +290,8 @@ Los datos recopilados se manipulan y utilizan exclusivamente para los siguientes
 <table>
   <tr><th>Destinatario / Servicio</th><th>Tipo de Dato Transferido</th><th>Propósito Exclusivo</th></tr>
   <tr><td><strong>Google Drive API</strong> (<code>googleapis.com</code>)</td><td>Archivo de respaldo JSON con la biblioteca del usuario</td><td>Guardar y restaurar copias de seguridad en la nube privada del propio usuario.</td></tr>
-  <tr><td><strong>Google Apps Script</strong> (<code>script.google.com</code>)</td><td>Dirección de correo electrónico de Google del usuario</td><td>Validar la validez de licencias del plan PRO adquiridas por el usuario.</td></tr>
+  <tr><td><strong>Dropbox API</strong> (<code>api.dropboxapi.com</code>, <code>content.dropboxapi.com</code>)</td><td>Archivo de respaldo JSON y correo de la cuenta Dropbox</td><td>Guardar y restaurar copias de seguridad en la carpeta aislada <code>App folder</code> del usuario cuando Dropbox es activado.</td></tr>
+  <tr><td><strong>Cloudflare Workers & D1</strong> (<code>workers.dev</code>) &amp; <strong>Google Apps Script</strong> (<code>script.google.com</code>)</td><td>Correo de Google del usuario, IDs de dispositivo, lista de emisión (opcional) y salas Co-Watching temporales</td><td>Validar licencias PRO/dispositivos, despachar alertas de Telegram y sincronizar salas Co-Watching o reportes web.</td></tr>
   <tr><td><strong>Google Generative Language API</strong> (<code>generativelanguage.googleapis.com</code>)</td><td>Texto de consulta y títulos de series seleccionados</td><td>Generar recomendaciones y resúmenes sin spoilers mediante la clave provista por el usuario.</td></tr>
   <tr><td><strong>AniList GraphQL API</strong> (<code>graphql.anilist.co</code>)</td><td>Título público de anime consultado</td><td>Obtener fecha y hora de emisión y metadatos oficiales (consulta anónima de sólo lectura).</td></tr>
   <tr><td><strong>TVmaze REST API</strong> (<code>api.tvmaze.com</code>)</td><td>Título público de serie de TV consultado</td><td>Obtener calendario de emisión y cadenas televisivas (consulta anónima de sólo lectura).</td></tr>
@@ -320,12 +322,12 @@ En cumplimiento de las normativas de privacidad globales (GDPR, CCPA) y las dire
 <ol>
   <li><strong>Derecho de Supresión y Eliminación Total:</strong></li>
   <li><strong>Eliminación local:</strong> El usuario puede eliminar todos sus datos locales en cualquier momento desde los Ajustes de la extensión haciendo clic en <em>"Eliminar todos los datos"</em> o simplemente desinstalando Watchlist+ de su navegador (lo que elimina el 100% de <code>chrome.storage.local</code>).</li>
-  <li><strong>Eliminación en la nube:</strong> El usuario puede eliminar sus copias de seguridad de Google Drive en cualquier momento desde el menú de sincronización de la extensión, o desde <code>https://drive.google.com</code> ingresando en <em>Configuración → Administrar aplicaciones → Watchlist+ → Eliminar datos de aplicación ocultos</em>.</li>
+  <li><strong>Eliminación en la nube:</strong> El usuario puede eliminar sus copias de seguridad de Google Drive o Dropbox en cualquier momento desde el menú de sincronización de la extensión, desde <code>https://drive.google.com</code> (<em>Configuración → Administrar aplicaciones → Watchlist+ → Eliminar datos de aplicación ocultos</em>) o desde la carpeta <code>Aplicaciones/Watchlist+</code> en Dropbox.</li>
 </ol>
 
 <ol>
   <li><strong>Revocación de Permisos de Autenticación:</strong></li>
-  <li>El usuario puede revocar el acceso de Watchlist+ a su cuenta de Google en cualquier momento ingresando en la página oficial de seguridad de Google: <code>https://myaccount.google.com/permissions</code>.</li>
+  <li>El usuario puede revocar el acceso de Watchlist+ a su cuenta en cualquier momento ingresando en Google (<code>https://myaccount.google.com/permissions</code>) o en las aplicaciones conectadas de Dropbox (<code>https://www.dropbox.com/account/connected_apps</code>).</li>
 </ol>
 
 <hr>
@@ -340,7 +342,7 @@ Watchlist+ aplica el principio de privilegios mínimos. A continuación se justi
   <tr><td><code>notifications</code></td><td>Permite emitir notificaciones locales del sistema cuando se confirma el respaldo automático o cuando se estrena un capítulo programado en el calendario.</td></tr>
   <tr><td><code>alarms</code></td><td>Permite programar de forma eficiente la ejecución periódica de los respaldos automáticos y la comprobación de estrenos sin gastar recursos de CPU continuamente.</td></tr>
   <tr><td><code>downloads</code></td><td>Permite descargar los archivos de respaldo <code>.json</code> directamente en la carpeta de Descargas del usuario al pulsar "Exportar".</td></tr>
-  <tr><td><code>identity</code></td><td>Utilizado exclusivamente para iniciar el flujo seguro de autenticación OAuth 2.0 con Google para sincronización con Google Drive y comprobación de licencias PRO.</td></tr>
+  <tr><td><code>identity</code></td><td>Utilizado exclusivamente para iniciar flujos seguros de autenticación OAuth 2.0 (Google Drive y Dropbox PKCE) para copias en la nube y comprobación de licencias PRO.</td></tr>
   <tr><td><code>host_permissions</code> (<code><all_urls></code>)</td><td>Necesario para inyectar el script de detección (<code>content.js</code>) en reproductores y portales de video abiertos de cualquier dominio web, permitiendo detectar series sin restringirse a sitios predefinidos. No se recopilan datos de páginas que no reproduzcan video.</td></tr>
 </table>
 
@@ -359,7 +361,7 @@ Para cualquier duda, solicitud de derechos de privacidad o consulta sobre el tra
 <hr>
 <hr>
 
-<h2>🇬🇧 English</h2>
+<h2>English</h2>
 
 <h3>Overview & "Privacy-First" Philosophy</h3>
 **Watchlist+** is an open-source browser extension designed to track, organize, and manage watch progress for series, anime, and movies across any website locally and privately.
@@ -388,8 +390,8 @@ Watchlist+ collects and handles only the data strictly required to deliver its c
 
 <ol>
   <li><strong>Authentication & Identity Data (OAuth 2.0 — Optional):</strong></li>
-  <li>If the user voluntarily enables Google Drive sync or verifies their PRO subscription, the extension requests authorization through <code>chrome.identity</code>.</li>
-  <li>The user's Google account email address is processed to authenticate the session and verify cloud backups.</li>
+  <li>If the user voluntarily enables <strong>Google Drive</strong>, <strong>Dropbox</strong> (OAuth 2.0 PKCE flow), or verifies their PRO subscription, the extension requests authorization through <code>chrome.identity</code>.</li>
+  <li>The email address associated with the connected account (Google or Dropbox) is processed to authenticate the session and verify cloud backups.</li>
 </ol>
 
 <ol>
@@ -421,14 +423,15 @@ All data handled by Watchlist+ is processed exclusively for the following functi
 </ol>
 
 <ol>
-  <li><strong>Cloud Backup Synchronization (Google Drive — Optional):</strong></li>
-  <li>When the user initiates a backup, the library data is packaged into JSON format (<code>profile_${id}.json</code>) and transmitted directly to the user's private Google Drive application folder (<code>drive.appdata</code>).</li>
+  <li><strong>Cloud Backup Synchronization (Google Drive / Dropbox — Optional):</strong></li>
+  <li>When the user initiates a backup, the library data is packaged into JSON format (<code>profile_${id}.json</code>) and transmitted directly to the user's private application folder on <strong>Google Drive</strong> (<code>drive.appdata</code>) and/or <strong>Dropbox</strong> (isolated <code>App folder</code>), depending on the chosen provider(s).</li>
 </ol>
 
 <ol>
-  <li><strong>PRO License Verification & Telegram Alerts (Optional):</strong></li>
-  <li>For users with a PRO license purchased via Ko-fi, the user's email address is transmitted over HTTPS to a Google Apps Script endpoint operated by the developer to verify active license status.</li>
-  <li>For optional Telegram mobile alerts, a pseudo-anonymous chat ID and airing watchlist are synced to deliver release notifications.</li>
+  <li><strong>PRO License Verification, Co-Watching Rooms & Telegram Alerts (Optional):</strong></li>
+  <li>For users with a PRO license purchased via Ko-fi and linked devices, the user's email address is transmitted over HTTPS to a hybrid backend operated by the developer (<strong>Cloudflare Workers + D1</strong> and <strong>Google Apps Script</strong>) to verify license and device status.</li>
+  <li>For optional Telegram mobile alerts, a pseudo-anonymous chat ID and selected airing watchlist are synced to deliver release notifications.</li>
+  <li>For optional PRO cloud Co-Watching rooms, shared series progress is synchronized under a temporary room code.</li>
 </ol>
 
 <ol>
@@ -452,8 +455,8 @@ All data handled by Watchlist+ is processed exclusively for the following functi
 </ol>
 
 <ol>
-  <li><strong>Cloud Storage (Google Drive):</strong></li>
-  <li>Cloud backups reside solely in the user's personal Google Drive <code>drive.appdata</code> space. This area is completely private: no third parties or other Google Drive apps can view or access these files.</li>
+  <li><strong>Cloud Storage (Google Drive &amp; Dropbox):</strong></li>
+  <li>Google Drive backups reside solely in the user's personal <code>drive.appdata</code> space; Dropbox backups reside solely within the isolated Watchlist+ <code>App folder</code> (minimum scopes <code>files.metadata.read</code>, <code>files.content.read</code>, <code>files.content.write</code>, <code>account_info.read</code>). No third parties or other apps can view or access these files.</li>
 </ol>
 
 <ol>
@@ -464,8 +467,8 @@ All data handled by Watchlist+ is processed exclusively for the following functi
 
 <ol>
   <li><strong>Security Measures:</strong></li>
-  <li>All external transmissions (Google Drive, Google AI Studio, Google Apps Script, AniList, TVmaze, Wikipedia) occur exclusively over encrypted HTTPS / TLS 1.3 connections.</li>
-  <li>No plaintext passwords or credentials are stored. OAuth tokens are managed securely through the browser's native <code>chrome.identity</code> API.</li>
+  <li>All external transmissions (Google Drive, Dropbox, Google AI Studio, Cloudflare Workers/D1, Google Apps Script, AniList, TVmaze, Wikipedia) occur exclusively over encrypted HTTPS / TLS 1.3 connections.</li>
+  <li>No plaintext passwords or credentials are stored. OAuth tokens (including Dropbox OAuth 2.0 PKCE with no embedded App Secret) are managed through <code>chrome.identity</code> and stored locally in <code>chrome.storage.local</code>.</li>
 </ol>
 
 <hr>
@@ -484,7 +487,8 @@ All data handled by Watchlist+ is processed exclusively for the following functi
 <table>
   <tr><th>Provider / Service</th><th>Data Transmitted</th><th>Specific Purpose</th></tr>
   <tr><td><strong>Google Drive API</strong> (<code>googleapis.com</code>)</td><td>JSON library backup file</td><td>Storing and restoring backups in the user's private cloud storage.</td></tr>
-  <tr><td><strong>Google Apps Script</strong> (<code>script.google.com</code>)</td><td>User's Google account email address</td><td>Verifying active PRO license status.</td></tr>
+  <tr><td><strong>Dropbox API</strong> (<code>api.dropboxapi.com</code>, <code>content.dropboxapi.com</code>)</td><td>JSON library backup file and Dropbox account email</td><td>Storing and restoring backups inside the user's isolated <code>App folder</code> when Dropbox is enabled.</td></tr>
+  <tr><td><strong>Cloudflare Workers &amp; D1</strong> (<code>workers.dev</code>) &amp; <strong>Google Apps Script</strong> (<code>script.google.com</code>)</td><td>User's Google account email, device IDs, optional airing list, and temporary Co-Watching rooms</td><td>Verifying active PRO license/devices, dispatching Telegram alerts, and syncing Co-Watching rooms or web reports.</td></tr>
   <tr><td><strong>Google Generative Language API</strong> (<code>generativelanguage.googleapis.com</code>)</td><td>Search prompt and relevant library titles</td><td>Generating AI recommendations and summaries using the user's API key.</td></tr>
   <tr><td><strong>AniList GraphQL API</strong> (<code>graphql.anilist.co</code>)</td><td>Anime title query</td><td>Retrieving official airing schedules and genres (anonymous, read-only).</td></tr>
   <tr><td><strong>TVmaze REST API</strong> (<code>api.tvmaze.com</code>)</td><td>TV series title query</td><td>Retrieving airing schedules and network info (anonymous, read-only).</td></tr>
@@ -515,12 +519,12 @@ In accordance with global privacy frameworks (GDPR, CCPA) and Chrome Web Store p
 <ol>
   <li><strong>Right to Erasure & Complete Deletion:</strong></li>
   <li><strong>Local Deletion:</strong> Users can delete all local data at any time via Settings (<em>"Eliminar todos los datos"</em>) or by simply uninstalling Watchlist+ from their browser (instantly purging 100% of <code>chrome.storage.local</code>).</li>
-  <li><strong>Cloud Deletion:</strong> Users can delete cloud backups at any time through the extension interface or directly via <code>https://drive.google.com</code> under <em>Settings → Manage Apps → Watchlist+ → Delete hidden app data</em>.</li>
+  <li><strong>Cloud Deletion:</strong> Users can delete cloud backups at any time through the extension interface, via <code>https://drive.google.com</code> under <em>Settings → Manage Apps → Watchlist+ → Delete hidden app data</em>, or via the <code>Apps/Watchlist+</code> folder in Dropbox.</li>
 </ol>
 
 <ol>
   <li><strong>Revocation of Permissions:</strong></li>
-  <li>Users can revoke Google account access at any time by visiting Google's official permissions manager: <code>https://myaccount.google.com/permissions</code>.</li>
+  <li>Users can revoke account access at any time via Google's permissions manager (<code>https://myaccount.google.com/permissions</code>) or Dropbox connected apps settings (<code>https://www.dropbox.com/account/connected_apps</code>).</li>
 </ol>
 
 <hr>
@@ -535,7 +539,7 @@ Watchlist+ adheres to the principle of least privilege. Every permission in `man
   <tr><td><code>notifications</code></td><td>Displays local desktop notifications for automated backup completions and scheduled release reminders.</td></tr>
   <tr><td><code>alarms</code></td><td>Schedules lightweight background routines for automatic backups and release calendar checks without taxing CPU resources.</td></tr>
   <tr><td><code>downloads</code></td><td>Downloads exported <code>.json</code> backup files directly to the user's Downloads directory upon request.</td></tr>
-  <tr><td><code>identity</code></td><td>Initiates secure OAuth 2.0 authentication flows with Google for Google Drive backups and PRO license verification.</td></tr>
+  <tr><td><code>identity</code></td><td>Initiates secure OAuth 2.0 authentication flows (Google Drive &amp; Dropbox PKCE) for cloud backups and PRO license verification.</td></tr>
   <tr><td><code>host_permissions</code> (<code><all_urls></code>)</td><td>Injects the detection content script (<code>content.js</code>) into open video players across any streaming website, enabling universal show detection without being locked to fixed domains. Pages not playing video are ignored.</td></tr>
 </table>
 
