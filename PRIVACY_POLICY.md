@@ -1,6 +1,6 @@
 # Política de Privacidad / Privacy Policy — Watchlist+
 
-*Última actualización / Last updated: Diciembre 2026 (Versión 1.2.4)*
+*Última actualización / Last updated: Diciembre 2026 (Versión 1.2.5)*
 
 ---
 
